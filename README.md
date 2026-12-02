@@ -10,13 +10,13 @@ My interests are developer security, cloud infrastructure, GPU-accelerated compu
 
 ## What's on the site
 
-| Page | What you'll find |
-| :--- | :--- |
-| [About](https://pizzafeastbuddies.github.io/williamleong.github.io/) | who I am, news, latest posts |
-| [Blog](https://pizzafeastbuddies.github.io/williamleong.github.io/blog/) | articles on ROCm, GPU computing, decentralization and security, plus my Hashnode posts |
-| [Projects](https://pizzafeastbuddies.github.io/williamleong.github.io/projects/) | KeyShield, Tritobol, WebScout |
-| [Repositories](https://pizzafeastbuddies.github.io/williamleong.github.io/repositories/) | my GitHub work |
-| [CV](https://pizzafeastbuddies.github.io/williamleong.github.io/cv/) | education, certifications, awards, skills |
+| Page                                                                                     | What you'll find                                                                       |
+| :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| [About](https://pizzafeastbuddies.github.io/williamleong.github.io/)                     | who I am, news, latest posts                                                           |
+| [Blog](https://pizzafeastbuddies.github.io/williamleong.github.io/blog/)                 | articles on ROCm, GPU computing, decentralization and security, plus my Hashnode posts |
+| [Projects](https://pizzafeastbuddies.github.io/williamleong.github.io/projects/)         | KeyShield, Tritobol, WebScout                                                          |
+| [Repositories](https://pizzafeastbuddies.github.io/williamleong.github.io/repositories/) | my GitHub work                                                                         |
+| [CV](https://pizzafeastbuddies.github.io/williamleong.github.io/cv/)                     | education, certifications, awards, skills                                              |
 
 ## Highlights
 
@@ -28,16 +28,16 @@ My interests are developer security, cloud infrastructure, GPU-accelerated compu
 
 ## Where to edit
 
-| To change | Edit |
-| :--- | :--- |
-| Name, site title | `_config.yml` |
-| Home page text | `_pages/about.md` |
-| Photo | `assets/img/prof_pic.jpg` |
-| Social links | `_data/socials.yml` |
-| CV | `_data/cv.yml` |
-| Blog posts | `_posts/` (file name `YYYY-MM-DD-title.md`) |
-| Projects | `_projects/` |
-| News | `_news/` |
+| To change        | Edit                                        |
+| :--------------- | :------------------------------------------ |
+| Name, site title | `_config.yml`                               |
+| Home page text   | `_pages/about.md`                           |
+| Photo            | `assets/img/prof_pic.jpg`                   |
+| Social links     | `_data/socials.yml`                         |
+| CV               | `_data/cv.yml`                              |
+| Blog posts       | `_posts/` (file name `YYYY-MM-DD-title.md`) |
+| Projects         | `_projects/`                                |
+| News             | `_news/`                                    |
 
 Every push to `main` rebuilds and deploys the site through GitHub Actions in about 3 minutes.
 
