@@ -2,18 +2,16 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
+subtitle: Computer Science undergraduate at <a href='https://www.zzuli.edu.cn/'>Zhengzhou University of Light Industry</a>. AMD ROCm Certified Associate. AI Scholar.
 
 profile:
   align: right
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
+    <p>Zhengzhou, Henan, China</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
@@ -22,13 +20,17 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
-  enabled: true
+  enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+Hi, I'm **William Leong**, an undergraduate student in Computer Science (Embedded Systems) at Zhengzhou University of Light Industry. I started out in Network Engineering (Cloud Computing) before changing majors.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+My interests cover **developer security**, **cloud infrastructure**, **GPU-accelerated computing**, **large language models**, **edge AI** and **Trustworthy AI (TAI)**. I am an **AMD ROCm Certified Associate** and have worked with HIP programming and AI on AMD AI PCs.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+I build practical tools that help developers avoid leaking credentials in Git workflows. My project **KeyShield** is a Git pre-commit hook that scans for API keys and other secrets and blocks them before code is pushed to a remote repository. I mainly work with Python, Git and shell scripting.
+
+I enjoy hackathons and swapping ideas with developers around the world. I've taken part in the AMD Developer Hackathon and Kiroween. Long term, I want to research large models and trustworthy AI systems, and I aim to study at CMU.
+
+I'm open to technical discussions, project collaboration and learning opportunities. I also write on my [blog](https://williamleongblogs.hashnode.dev).
