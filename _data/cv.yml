@@ -43,6 +43,9 @@ cv:
       - name: Tritobol
         summary: Token optimizer web app for LLM prompts, built as a team at the Kiroween hackathon.
 
+      - name: BetterLeaks contribution
+        summary: Prefilter shim to stop Terraform false positives in the open-source BetterLeaks secret scanner (PR #427).
+
     Certificates:
       - name: ROCm Certified Associate (valid until Nov 2028)
         date: 2026-11
@@ -52,7 +55,7 @@ cv:
 
     Awards:
       - title: Certificate of Completion, AMD Developer Hackathon ACT III
-        date: 2026-11
+        date: 2026-10
         awarder: LabLab.ai
       - title: Certificate of Completion, AMD Learning Program (Introduction to AI on AMD AI PC)
         date: 2026-11
