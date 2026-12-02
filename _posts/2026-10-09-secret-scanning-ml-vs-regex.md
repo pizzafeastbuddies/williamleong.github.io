@@ -6,6 +6,7 @@ description: An in-depth analysis of the evolution of secret scanning technologi
 tags: secret-scanning machine-learning regex context-aware modernbert llm
 categories: tech-analysis security
 author: William Leong
+giscus_comments: true
 toc:
   sidebar: left
 ---

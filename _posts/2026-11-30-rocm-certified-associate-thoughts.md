@@ -6,6 +6,7 @@ description: A deep dive into the AMD ROCm ecosystem, the realities of the ROCm 
 tags: amd rocm hip cuda ai-agent pytorch
 categories: tech-analysis ai-infrastructure
 author: William Leong
+giscus_comments: true
 toc:
   sidebar: left
 ---

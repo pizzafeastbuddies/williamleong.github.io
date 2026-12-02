@@ -6,6 +6,7 @@ description: How blockchain, Bitcoin, Ethereum and decentralized AI networks lik
 tags: blockchain cryptocurrency decentralized-ai bitcoin ethereum
 categories: tech-analysis
 author: William Leong
+giscus_comments: true
 toc:
   sidebar: left
 ---

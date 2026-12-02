@@ -6,6 +6,7 @@ description: An in-depth analysis of the synergy between cloud computing and GPU
 tags: cloud-computing gpu-acceleration amd rocm amd-developer-cloud ai-infrastructure
 categories: tech-analysis cloud-computing
 author: William Leong
+giscus_comments: true
 toc:
   sidebar: left
 ---
