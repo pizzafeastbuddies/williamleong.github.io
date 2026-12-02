@@ -1,6 +1,7 @@
 # this file contains the social media links and usernames of the author
 # the socials will be displayed in the order they are defined here
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
+cv_pdf: /assets/pdf/William_Leong_CV.pdf # path to your CV PDF file
 email: williamleongexclusive@gmail.com # your email address
 github_username: pizzafeastbuddies # your GitHub user name
 linkedin_username: william-leong-2b2aa0444 # your LinkedIn user name
