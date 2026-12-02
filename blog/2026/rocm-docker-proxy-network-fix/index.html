@@ -1,0 +1,249 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Taming the Network: Fixing Proxy Disconnects and Channel Blocking When Downloading LLM Weights with ROCm and Docker | William Leong </title> <meta name="author" content="William Leong"> <meta name="description" content="A deep dive into solving network bottlenecks, proxy disconnects, and channel blocking when downloading large language model weights in pure CLI environments using AMD ROCm and Docker."> <meta name="keywords" content="William Leong, ROCm, AMD, GPU computing, HIP, developer security, trustworthy AI, LLM, portfolio"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/williamleong.github.io/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/williamleong.github.io/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/williamleong.github.io/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://pizzafeastbuddies.github.io/williamleong.github.io/blog/2026/rocm-docker-proxy-network-fix/"> <script src="/williamleong.github.io/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/williamleong.github.io/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/williamleong.github.io/"> <span class="font-weight-bold">William</span> Leong </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/williamleong.github.io/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/williamleong.github.io/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/williamleong.github.io/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/williamleong.github.io/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/williamleong.github.io/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">Taming the Network: Fixing Proxy Disconnects and Channel Blocking When Downloading LLM Weights with ROCm and Docker</h1> <p class="post-meta"> Created on November 25, 2026 by William Leong </p> <p class="post-tags"> <a href="/williamleong.github.io/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/williamleong.github.io/blog/tag/rocm"> <i class="fa-solid fa-hashtag fa-sm"></i> rocm</a>   <a href="/williamleong.github.io/blog/tag/docker"> <i class="fa-solid fa-hashtag fa-sm"></i> docker</a>   <a href="/williamleong.github.io/blog/tag/proxy"> <i class="fa-solid fa-hashtag fa-sm"></i> proxy</a>   <a href="/williamleong.github.io/blog/tag/hugging-face"> <i class="fa-solid fa-hashtag fa-sm"></i> hugging-face</a>   <a href="/williamleong.github.io/blog/tag/network"> <i class="fa-solid fa-hashtag fa-sm"></i> network</a>   <a href="/williamleong.github.io/blog/tag/amd"> <i class="fa-solid fa-hashtag fa-sm"></i> amd</a>   <a href="/williamleong.github.io/blog/tag/nvidia"> <i class="fa-solid fa-hashtag fa-sm"></i> nvidia</a>   <a href="/williamleong.github.io/blog/tag/cli"> <i class="fa-solid fa-hashtag fa-sm"></i> cli</a>   ·   <a href="/williamleong.github.io/blog/category/tech-analysis"> <i class="fa-solid fa-tag fa-sm"></i> tech-analysis</a>   <a href="/williamleong.github.io/blog/category/ai-infrastructure"> <i class="fa-solid fa-tag fa-sm"></i> ai-infrastructure</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>In the modern AI workflow, downloading massive model weights is often more frustrating than writing the inference code itself. When operating in a pure command-line interface (CLI) environment—especially within Docker containers configured for AMD ROCm—the network link becomes the most fragile point of the entire pipeline.</p> <p>Recently, while pulling large model checkpoints, I encountered a classic “channel blocking” scenario: the download would start normally, progress for a few gigabytes, and then abruptly halt with a <code class="language-plaintext highlighter-rouge">connection reset by peer</code> or timeout error, effectively being blocked by the proxy.</p> <p>Here is a deep dive into why this happens in ROCm/Docker environments and the definitive solutions to bypass these network restrictions.</p> <hr> <h3 id="i-the-root-cause-why-proxies-block-large-downloads">I. The Root Cause: Why Proxies Block Large Downloads</h3> <p>When downloading multi-gigabyte model weights (e.g., Llama-3, Qwen) via Hugging Face or other repositories, several factors converge to create a “perfect storm” for network failure:</p> <ol> <li> <strong>CDN QoS and Data Center IP Blocking:</strong> Hugging Face hosts its model files on AWS S3 or CloudFront. These CDNs enforce strict Quality of Service (QoS) limits on IP addresses belonging to cloud providers (Data Center IPs). When a CLI tool attempts to download a massive file continuously, the CDN flags it as automated abuse and throttles or severs the connection.</li> <li> <strong>Proxy Connection Limits:</strong> Many commercial or enterprise proxies limit the number of concurrent connections or the maximum duration of a single TCP session. Large file downloads often trigger these thresholds, causing the proxy to drop the connection.</li> <li> <strong>Docker Network Isolation:</strong> In a pure CLI setup, the Docker daemon and the container itself operate in isolated network namespaces. If the proxy environment variables are not correctly injected into the container runtime, the download will attempt to route through the default, often blocked, gateway.</li> </ol> <h3 id="ii-the-hardware-prerequisite-why-you-need-both-nvidia-and-amd-gpus">II. The Hardware Prerequisite: Why You Need Both NVIDIA and AMD GPUs</h3> <p>Before diving into the software fixes, it is crucial to address the hardware reality of modern AI development.</p> <p>To truly master the ecosystem and troubleshoot effectively, a developer’s workstation should ideally be equipped with <strong>both an NVIDIA GPU and an AMD GPU</strong>.</p> <ul> <li> <strong>The NVIDIA GPU:</strong> Remains the industry standard for compatibility. It is essential for testing legacy CUDA kernels, utilizing proprietary AI frameworks, and serving as a baseline for performance comparison. Tools like <code class="language-plaintext highlighter-rouge">nvidia-smi</code> are ubiquitous in debugging.</li> <li> <strong>The AMD GPU:</strong> Represents the future of open compute. With the ROCm platform, AMD Instinct and Radeon cards offer massive VRAM (e.g., 192GB on MI300X) at a fraction of the cost. Testing on AMD hardware ensures your code is not solely dependent on NVIDIA’s walled garden and can leverage the cost-effective, open-source ecosystem.</li> </ul> <p>Having both allows developers to seamlessly test the <code class="language-plaintext highlighter-rouge">hipify</code> translation layer, compare <code class="language-plaintext highlighter-rouge">torch.cuda</code> (which routes to HIP on AMD) against native CUDA, and ensure that network and compute optimizations are truly hardware-agnostic.</p> <h3 id="iii-the-solutions-bypassing-the-block-in-pure-cli">III. The Solutions: Bypassing the Block in Pure CLI</h3> <p>To successfully download large weights in a restricted CLI environment, we must bypass the CDN’s QoS and ensure the proxy handles the massive data stream gracefully.</p> <h4 id="1-the-residential-ip-strategy-bypassing-cdn-qos">1. The “Residential IP” Strategy (Bypassing CDN QoS)</h4> <p>The most effective way to stop the CDN from blocking your download is to make your CLI tool look like a regular home user. This requires routing your traffic through a <strong>Residential IP proxy</strong> rather than a standard data center proxy.</p> <p>In your CLI, explicitly set the proxy environment variables before initiating the download. If your proxy requires authentication, embed the credentials directly into the URL:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Export the residential proxy URL (replace with your actual proxy details)</span>
+<span class="nb">export </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="s2">"http://username:password@gateway.proxy-provider.com:port"</span>
+<span class="nb">export </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="s2">"http://username:password@gateway.proxy-provider.com:port"</span>
+
+<span class="c"># Verify the IP change (optional but recommended)</span>
+curl <span class="nt">-s</span> https://ipinfo.io/json
+</code></pre></div></div> <h4 id="2-leveraging-huggingface-cli-with-resumable-downloads">2. Leveraging <code class="language-plaintext highlighter-rouge">huggingface-cli</code> with Resumable Downloads</h4> <p>Standard <code class="language-plaintext highlighter-rouge">wget</code> or <code class="language-plaintext highlighter-rouge">curl</code> commands will fail entirely if the connection drops. The Hugging Face CLI is specifically designed to handle these unstable network conditions by supporting <strong>resumable downloads</strong>.</p> <p>Instead of using Python scripts that might hang, use the CLI directly in your terminal:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Install the CLI if not already present</span>
+pip <span class="nb">install</span> <span class="nt">-U</span> <span class="s2">"huggingface_hub[cli]"</span>
+
+<span class="c"># Download with resume capability and local directory specification</span>
+huggingface-cli download meta-llama/Meta-Llama-3-8B <span class="se">\</span>
+  <span class="nt">--local-dir</span> ./models/llama3 <span class="se">\</span>
+  <span class="nt">--resume-download</span>
+</code></pre></div></div> <p><em>Note: If the connection is dropped by the proxy, simply re-run the exact same command. The CLI will pick up exactly where it left off.</em></p> <h4 id="3-fixing-the-docker-daemon-and-container-proxy-injection">3. Fixing the Docker Daemon and Container Proxy Injection</h4> <p>If you are running the download <em>inside</em> a ROCm Docker container, setting the environment variables in your host shell is not enough. Docker isolates the container network.</p> <p>You must inject the proxy variables directly into the container at runtime using the <code class="language-plaintext highlighter-rouge">-e</code> flag. Furthermore, to prevent “Too many open files” errors during massive concurrent downloads, you should increase the file descriptor limits using <code class="language-plaintext highlighter-rouge">--ulimit</code>:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-it</span> <span class="nt">--rm</span> <span class="se">\</span>
+  <span class="nt">--device</span><span class="o">=</span>/dev/kfd <span class="nt">--device</span><span class="o">=</span>/dev/dri <span class="nt">--group-add</span> video <span class="se">\</span>
+  <span class="nt">-e</span> <span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="s2">"http://your_proxy:port"</span> <span class="se">\</span>
+  <span class="nt">-e</span> <span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="s2">"http://your_proxy:port"</span> <span class="se">\</span>
+  <span class="nt">--ulimit</span> <span class="nv">nofile</span><span class="o">=</span>1048576:1048576 <span class="se">\</span>
+  rocm/pytorch:latest <span class="se">\</span>
+  /bin/bash
+</code></pre></div></div> <p><em>Inside this container, you can now safely run the <code class="language-plaintext highlighter-rouge">huggingface-cli download</code> command, and it will route through the proxy with sufficient file handles to complete the transfer.</em></p> <h4 id="4-the-ultimate-fallback-modelscope">4. The Ultimate Fallback: ModelScope</h4> <p>If the proxy channel remains persistently blocked due to strict corporate firewalls or GFW interference, the most reliable fallback for developers in restricted regions is to use <strong>ModelScope</strong>.</p> <p>ModelScope hosts mirrored versions of most popular open-source models on domestic servers, completely bypassing the need for international proxy routing:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>modelscope
+modelscope download <span class="nt">--model</span> Qwen/Qwen2-7B <span class="nt">--cache_dir</span> <span class="s2">"./models"</span>
+</code></pre></div></div> <h3 id="iv-conclusion">IV. Conclusion</h3> <p>Downloading large model weights in a CLI environment is less about the download speed and more about <strong>connection resilience and IP trust</strong>. By utilizing residential proxies to bypass CDN QoS, leveraging the resumable capabilities of <code class="language-plaintext highlighter-rouge">huggingface-cli</code>, and correctly injecting proxy variables and ulimits into your Docker runtime, you can eliminate the frustration of channel blocking.</p> <p>And remember, equipping your development machine with both NVIDIA and AMD GPUs ensures you are always prepared to navigate the complexities of both proprietary and open-source AI infrastructure.</p> <hr> <p><em>Have you encountered other network bottlenecks in your AI workflows? Share your troubleshooting strategies in the comments.</em></p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="https://williamleongblogs.hashnode.dev/my-first-hackathon-building-keyshield-blocking-secret-leaks-at-the-source" target="_blank" rel="noopener noreferrer">My First Hackathon: Building KeyShield, Blocking Secret Leaks At The Source</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="https://williamleongblogs.hashnode.dev/thoughts-after-my-first-hack" target="_blank" rel="noopener noreferrer">Thoughts after my first hack</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/the-decentralization-thesis/">The Decentralization Thesis: Why the Next Layer of Infrastructure Won't Be Owned</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/cloud-gpu-acceleration-amd/">The Convergence of Cloud and GPU Acceleration: A Deep Dive into AMD Developer Cloud and ROCm</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/rocm-certified-associate-thoughts/">Beyond the Hype: Reflections and Technical Realities After Passing the AMD ROCm Certified Associate</a> </li> </ul> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 William Leong. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/williamleong.github.io/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/williamleong.github.io/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/williamleong.github.io/assets/al_math/js/mathjax-setup.js"></script> <script src="/williamleong.github.io/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/williamleong.github.io/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/williamleong.github.io/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/williamleong.github.io/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/williamleong.github.io/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/williamleong.github.io/assets/al_img_tools/js/zoom.js"></script> <script defer src="/williamleong.github.io/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/williamleong.github.io/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/williamleong.github.io/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/williamleong.github.io/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/williamleong.github.io/blog/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/williamleong.github.io/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/williamleong.github.io/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Education, projects, certifications and skills.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/williamleong.github.io/cv/";
+          },
+        },{id: "post-the-decentralization-thesis-why-the-next-layer-of-infrastructure-won-39-t-be-owned",
+        
+          title: "The Decentralization Thesis: Why the Next Layer of Infrastructure Won't Be Owned",
+        
+        description: "How blockchain, Bitcoin, Ethereum and decentralized AI networks like ChainMind are reshaping infrastructure ownership.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/the-decentralization-thesis/";
+          
+        },
+      },{id: "post-the-convergence-of-cloud-and-gpu-acceleration-a-deep-dive-into-amd-developer-cloud-and-rocm",
+        
+          title: "The Convergence of Cloud and GPU Acceleration: A Deep Dive into AMD Developer...",
+        
+        description: "An in-depth analysis of the synergy between cloud computing and GPU acceleration, exploring the architecture and capabilities of AMD Developer Cloud powered by the ROCm platform.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/cloud-gpu-acceleration-amd/";
+          
+        },
+      },{id: "post-beyond-the-hype-reflections-and-technical-realities-after-passing-the-amd-rocm-certified-associate",
+        
+          title: "Beyond the Hype: Reflections and Technical Realities After Passing the AMD ROCm Certified...",
+        
+        description: "A deep dive into the AMD ROCm ecosystem, the realities of the ROCm Certified Associate exam, and how agentic AI is reshaping GPU compute.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/rocm-certified-associate-thoughts/";
+          
+        },
+      },{id: "post-taming-the-network-fixing-proxy-disconnects-and-channel-blocking-when-downloading-llm-weights-with-rocm-and-docker",
+        
+          title: "Taming the Network: Fixing Proxy Disconnects and Channel Blocking When Downloading LLM Weights...",
+        
+        description: "A deep dive into solving network bottlenecks, proxy disconnects, and channel blocking when downloading large language model weights in pure CLI environments using AMD ROCm and Docker.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/rocm-docker-proxy-network-fix/";
+          
+        },
+      },{id: "post-thoughts-after-my-first-hack",
+        
+          title: 'Thoughts after my first hack <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "Big personal experience & Quick insights & Zero fluff. After this hackathon, I gained quite a few new followers and friends on Discord and GitHub. During…",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://williamleongblogs.hashnode.dev/thoughts-after-my-first-hack", "_blank");
+          
+        },
+      },{id: "post-my-first-hackathon-building-keyshield-blocking-secret-leaks-at-the-source",
+        
+          title: 'My First Hackathon: Building KeyShield, Blocking Secret Leaks At The Source <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "KeyShield is a Git pre-commit hook to stop API key leaks. I share my first hackathon journey and what I learned.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://williamleongblogs.hashnode.dev/my-first-hackathon-building-keyshield-blocking-secret-leaks-at-the-source", "_blank");
+          
+        },
+      },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/williamleong.github.io/books/the_godfather/";
+            },},{id: "news-took-part-in-the-kiroween-hackathon-with-my-team-building-tritobol-a-token-optimizer-for-llm-prompts",
+          title: 'Took part in the **Kiroween hackathon** with my team, building Tritobol, a token...',
+          description: "",
+          section: "News",},{id: "news-completed-the-amd-developer-hackathon-act-iii-lablab-ai-and-amd-academy-courses-on-ai-on-amd-ai-pc-and-prompting",
+          title: 'Completed the **AMD Developer Hackathon ACT III** (LabLab.ai) and AMD Academy courses on...',
+          description: "",
+          section: "News",},{id: "news-became-an-amd-rocm-certified-associate-after-75-days-of-self-study-from-september-9-to-november-28",
+          title: 'Became an **AMD ROCm Certified Associate** after 75 days of self-study, from September...',
+          description: "",
+          section: "News",},{id: "news-competed-in-the-amd-ai-league-hackathon-with-webscout-a-retrieval-agent-lesson-learned-keep-multi-gb-downloads-off-personal-proxies",
+          title: 'Competed in the **AMD AI League** hackathon with WebScout, a retrieval agent. Lesson...',
+          description: "",
+          section: "News",},{id: "news-launched-my-personal-website-sparkles",
+          title: 'Launched my personal website! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "projects-keyshield",
+          title: 'KeyShield',
+          description: "Git pre-commit hook that blocks leaked API keys and secrets",
+          section: "Projects",handler: () => {
+              window.location.href = "/williamleong.github.io/projects/1_keyshield/";
+            },},{id: "projects-tritobol",
+          title: 'Tritobol',
+          description: "Token optimizer web app, built at the Kiroween hackathon",
+          section: "Projects",handler: () => {
+              window.location.href = "/williamleong.github.io/projects/2_tritobol/";
+            },},{id: "projects-webscout",
+          title: 'WebScout',
+          description: "Retrieval agent for the AMD AI League hackathon",
+          section: "Projects",handler: () => {
+              window.location.href = "/williamleong.github.io/projects/3_webscout/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/williamleong.github.io/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/williamleong.github.io/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%77%69%6C%6C%69%61%6D%6C%65%6F%6E%67%65%78%63%6C%75%73%69%76%65@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/pizzafeastbuddies", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/william-leong-2b2aa0444", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/williamleong_", "_blank");
+        },
+      },{
+        id: 'social-custom_social',
+        title: 'Custom_social',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://williamleongblogs.hashnode.dev", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/williamleong.github.io/assets/al_search/js/shortcut-key.js"></script> </body> </html>
