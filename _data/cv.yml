@@ -35,25 +35,48 @@ cv:
         highlights:
           - Built with Python, Git and shell scripting
 
+      - name: WebScout
+        summary: Retrieval agent built for the AMD AI League hackathon, with an optional AMD ROCm vLLM stack.
+        highlights:
+          - Docker deployment and GPU health checks
+
+      - name: Tritobol
+        summary: Token optimizer web app for LLM prompts, built as a team at the Kiroween hackathon.
+
     Certificates:
-      - name: ROCm Certified Associate
+      - name: ROCm Certified Associate (valid until Nov 2028)
+        date: 2026-11
         issuer: AMD
+        url: https://www.credly.com
         icon: fa-solid fa-certificate
 
     Awards:
       - title: Certificate of Completion, AMD Developer Hackathon ACT III
-        awarder: AMD
-      - title: Certificate of Achievement, ChatGPT, Ethereum & Web3 Learning Program
-      - title: Certificate of Completion, AMD Learning Program
-        awarder: AMD
+        date: 2026-11
+        awarder: LabLab.ai
+      - title: Certificate of Completion, AMD Learning Program (Introduction to AI on AMD AI PC)
+        date: 2026-11
+        awarder: AMD Academy & AMD University Program
+      - title: Certificate of Completion, AMD Learning Program (Introduction to Prompting)
+        date: 2026-11
+        awarder: AMD Academy & AMD University Program
+      - title: Certificate of Achievement, ChatGPT Ethereum & Web3 Learning Program (Stage 1, Ethereum Foundations)
+        date: 2026-11
+        awarder: ChatGPT
 
     Skills:
-      - name: GPU Computing
+      - name: AMD ROCm
         icon: fa-solid fa-microchip
-        keywords: "AI on AMD AI PC, HIP Programming, GPU-accelerated Computing, ROCm"
+        keywords: "ROCm Development, HIP Programming, AMD GPU Architecture, AI Workload Optimization, HPC Application Development"
+      - name: AI and GPU Computing
+        icon: fa-solid fa-bolt
+        keywords: "GPU-accelerated Computing, AI on AMD AI PC, Prompt Engineering"
       - name: Programming
         icon: fa-solid fa-code
-        keywords: "Python, Git, Shell scripting"
+        keywords: "Python, Git, Shell scripting, Docker"
+      - name: Personal
+        icon: fa-solid fa-user
+        keywords: "Self-taught with discipline, Handling complex issues"
 
     Interests:
       - name: Research
