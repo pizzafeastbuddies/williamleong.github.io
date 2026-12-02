@@ -10,3 +10,15 @@ custom_social: # can be any name here other than the ones already defined in the
   logo: https://cdn.hashnode.com/res/hashnode/image/upload/v1611902473383/CDyAuTy75.png # can be png, svg, jpg
   title: Hashnode Blog
   url: https://williamleongblogs.hashnode.dev
+huggingface_profile:
+  logo: https://cdn.simpleicons.org/huggingface # can be png, svg, jpg
+  title: Hugging Face
+  url: https://huggingface.co/memo-2611
+lablab_profile:
+  logo: https://lablab.build/favicon.ico # can be png, svg, jpg
+  title: lablab.ai
+  url: https://lablab.build/u/@williamleong_
+devpost_profile:
+  logo: https://cdn.simpleicons.org/devpost # can be png, svg, jpg
+  title: Devpost
+  url: https://devpost.com/williamleongexclusive
