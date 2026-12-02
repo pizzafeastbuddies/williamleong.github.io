@@ -1,0 +1,171 @@
+/*******************************************************************************
+ * Site look
+ * Light mode: serene (mist, sage, soft shadows, slow fades)
+ * Dark mode: neon (deep night, cyan and magenta glow)
+ ******************************************************************************/
+
+/* ---------- Light: serene ---------- */
+:root {
+  --global-bg-color: #f6f8f5;
+  --global-card-bg-color: #ffffff;
+  --global-code-bg-color: rgba(76, 140, 125, 0.08);
+  --global-text-color: #2f3a3a;
+  --global-text-color-light: #7a8784;
+  --global-theme-color: #4c8c7d;
+  --global-hover-color: #6fa8c4;
+  --global-hover-text-color: #ffffff;
+  --global-divider-color: rgba(76, 140, 125, 0.18);
+  --global-highlight-color: #4c8c7d;
+  --global-footer-bg-color: #e7eee9;
+  --global-footer-text-color: #5d6b68;
+  --global-footer-link-color: #2f3a3a;
+
+  --site-glow: none;
+  --site-glow-strong: none;
+  --site-card-shadow: 0 6px 24px rgba(47, 58, 58, 0.06);
+  --site-card-shadow-hover: 0 10px 32px rgba(76, 140, 125, 0.16);
+  --site-card-border: rgba(76, 140, 125, 0.12);
+}
+
+html:not([data-theme="dark"]) body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(111, 168, 196, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(76, 140, 125, 0.1), transparent 60%),
+    var(--global-bg-color);
+  background-attachment: fixed;
+}
+
+/* ---------- Dark: neon ---------- */
+html[data-theme="dark"] {
+  --global-bg-color: #0a0a14;
+  --global-card-bg-color: #11121f;
+  --global-code-bg-color: #151729;
+  --global-text-color: #e4e6f5;
+  --global-text-color-light: #8f93b8;
+  --global-theme-color: #00e5ff;
+  --global-hover-color: #ff2bd6;
+  --global-hover-text-color: #0a0a14;
+  --global-divider-color: rgba(0, 229, 255, 0.22);
+  --global-highlight-color: #ff2bd6;
+  --global-footer-bg-color: #07070f;
+  --global-footer-text-color: #8f93b8;
+  --global-footer-link-color: #00e5ff;
+  --global-back-to-top-bg-color: rgba(0, 229, 255, 0.85);
+  --global-back-to-top-text-color: #0a0a14;
+
+  --site-glow: 0 0 6px rgba(0, 229, 255, 0.55);
+  --site-glow-strong: 0 0 8px rgba(0, 229, 255, 0.8), 0 0 22px rgba(0, 229, 255, 0.35);
+  --site-card-shadow: 0 0 0 1px rgba(0, 229, 255, 0.18), 0 0 18px rgba(0, 229, 255, 0.08);
+  --site-card-shadow-hover: 0 0 0 1px rgba(255, 43, 214, 0.6), 0 0 26px rgba(255, 43, 214, 0.3);
+  --site-card-border: rgba(0, 229, 255, 0.25);
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 500px at 0% 0%, rgba(255, 43, 214, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 100% 20%, rgba(0, 229, 255, 0.08), transparent 60%),
+    var(--global-bg-color);
+  background-attachment: fixed;
+}
+
+/* Neon glow on headings and links */
+html[data-theme="dark"] {
+  h1,
+  h2,
+  .post-title,
+  .page-title {
+    text-shadow: var(--site-glow-strong);
+  }
+
+  a {
+    text-shadow: var(--site-glow);
+  }
+
+  a:hover {
+    text-shadow:
+      0 0 8px rgba(255, 43, 214, 0.85),
+      0 0 20px rgba(255, 43, 214, 0.4);
+  }
+
+  .navbar {
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+    box-shadow: 0 1px 18px rgba(0, 229, 255, 0.12);
+  }
+
+  .navbar .nav-link.active,
+  .navbar .nav-item.active > .nav-link {
+    color: var(--global-theme-color) !important;
+    text-shadow: var(--site-glow-strong);
+  }
+
+  hr {
+    border-color: rgba(0, 229, 255, 0.35);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+  }
+
+  ::selection {
+    background: #ff2bd6;
+    color: #0a0a14;
+  }
+}
+
+/* ---------- Shared: cards, transitions ---------- */
+.card {
+  border: 1px solid var(--site-card-border);
+  border-radius: 14px;
+  box-shadow: var(--site-card-shadow);
+  transition:
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.card:hover {
+  box-shadow: var(--site-card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+a {
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+body {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* Gentle fade-in of the page content */
+@keyframes site-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.post,
+article {
+  animation: site-fade-up 0.6s ease both;
+}
+
+::selection {
+  background: rgba(76, 140, 125, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post,
+  article {
+    animation: none;
+  }
+
+  .card,
+  .card:hover {
+    transition: none;
+    transform: none;
+  }
+}
