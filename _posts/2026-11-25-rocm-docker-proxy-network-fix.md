@@ -6,6 +6,7 @@ description: A deep dive into solving network bottlenecks, proxy disconnects, an
 tags: rocm docker proxy hugging-face network amd nvidia cli
 categories: tech-analysis ai-infrastructure
 author: William Leong
+giscus_comments: true
 toc:
   sidebar: left
 ---

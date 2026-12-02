@@ -6,6 +6,7 @@ description: An analysis of the divergence between mainstream cloud and frontier
 tags: cloud-computing decentralized-compute token-shortage thought-experiment distributed-systems
 categories: tech-analysis dcomputing future-of-ai
 author: William Leong
+giscus_comments: true
 toc:
   sidebar: left
 ---
