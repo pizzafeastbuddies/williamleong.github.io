@@ -1,0 +1,159 @@
+# Pages CMS editor for this site: https://app.pagescms.org
+# Only people with write access to this repo (or people you invite) can edit.
+
+media:
+  - name: images
+    label: Images
+    input: assets/img/uploads
+    output: /williamleong.github.io/assets/img/uploads
+  - name: project_images
+    label: Project images
+    input: assets/img/projects
+    output: assets/img/projects
+
+content:
+  - name: posts
+    label: Blog posts
+    icon: quill-write-01
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    create:
+      label: New post
+    fields:
+      - name: layout
+        type: string
+        default: post
+        hidden: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss"
+      - name: description
+        label: Short description
+        type: text
+      - name: tags
+        label: Tags (separate with spaces)
+        type: string
+      - name: categories
+        label: Categories (separate with spaces)
+        type: string
+      - name: author
+        label: Author
+        type: string
+        default: William Leong
+      - name: giscus_comments
+        label: Show comments
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          media: images
+          preserve:
+            - { start: "{{", end: "}}" }
+            - { start: "{%", end: "%}" }
+
+  - name: news
+    label: News
+    icon: news
+    type: collection
+    path: _news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    create:
+      label: New news item
+    fields:
+      - name: layout
+        type: string
+        default: post
+        hidden: true
+      - name: title
+        label: Title (for longer news)
+        type: string
+      - name: date
+        label: Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss"
+      - name: inline
+        label: Short news (shows in one line, no own page)
+        type: boolean
+        default: true
+      - name: related_posts
+        type: boolean
+        default: false
+        hidden: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          media: images
+          preserve:
+            - { start: "{{", end: "}}" }
+            - { start: "{%", end: "%}" }
+
+  - name: projects
+    label: Projects
+    icon: folder-01
+    type: collection
+    path: _projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, category]
+    create:
+      label: New project
+    fields:
+      - name: layout
+        type: string
+        default: page
+        hidden: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: string
+      - name: img
+        label: Card image
+        type: image
+        options:
+          media: project_images
+      - name: importance
+        label: Order (1 shows first)
+        type: number
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [work, fun]
+      - name: related_publications
+        type: boolean
+        default: false
+        hidden: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          media: images
+          preserve:
+            - { start: "{{", end: "}}" }
+            - { start: "{%", end: "%}" }
+
+settings:
+  content:
+    merge: true
