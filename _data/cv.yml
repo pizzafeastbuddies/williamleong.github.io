@@ -18,16 +18,50 @@ cv:
     Education:
       - institution: Zhengzhou University of Light Industry
         location: Zhengzhou, China
-        area: Computer Science and Technology
+        area: Computer Science and Technology (Embedded Systems)
         studyType: Bachelor's degree (undergraduate)
         start_date: 2026-09
         end_date: 2030-09
+        highlights:
+          - "Switched from Network Engineering (Cloud Computing) to Computer Science (Embedded Systems)."
+          - "Campus: Member of the AI+X Innovation Society and core member of its competition team."
 
       - institution: Zhengzhou No. 4 High School
         location: Zhengzhou, China
         studyType: High school
         start_date: 2023-08
         end_date: 2026-06
+
+    Experience:
+      - company: Kiroween Hackathon 2026
+        position: Team Leader
+        location: Online
+        start_date: 2026-11
+        end_date: 2026-12
+        summary: Led a team building Tritobol, a local-first token optimizer for LLM prompts.
+        highlights:
+          - "Set up the team's GitHub account and repository (pizzafeastbuddies)."
+
+      - company: AMD AI League (lablab.ai)
+        position: Participant
+        location: Online
+        start_date: 2026-11
+        end_date: 2026-12
+        summary: Built WebScout, a retrieval agent with an optional AMD ROCm vLLM stack.
+
+      - company: AMD Developer Hackathon ACT III (lablab.ai)
+        position: Participant
+        location: Online
+        start_date: 2026-10
+        end_date: 2026-10
+        summary: Built KeyShield, a Git pre-commit hook that blocks leaked secrets. Earned a Certificate of Completion.
+
+      - company: BetterLeaks (open source)
+        position: Contributor
+        location: Online
+        start_date: 2026-11
+        end_date: 2026-11
+        summary: "Built a prefilter shim to stop a Terraform false positive in the BetterLeaks secret scanner (PR #427)."
 
     Projects:
       - name: KeyShield
@@ -36,15 +70,14 @@ cv:
           - Built with Python, Git and shell scripting
 
       - name: WebScout
+        url: https://github.com/pizzafeastbuddies/WebScout
         summary: Retrieval agent built for the AMD AI League hackathon, with an optional AMD ROCm vLLM stack.
         highlights:
           - Docker deployment and GPU health checks
 
       - name: Tritobol
+        url: https://github.com/pizzafeastbuddies/tritobol-token_optimizer-
         summary: Token optimizer web app for LLM prompts, built as a team at the Kiroween hackathon.
-
-      - name: BetterLeaks contribution
-        summary: "Prefilter shim to stop Terraform false positives in the open-source BetterLeaks secret scanner (PR #427)."
 
     Certificates:
       - name: ROCm Certified Associate (valid until Nov 2028)
