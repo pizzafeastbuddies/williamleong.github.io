@@ -1,0 +1,74 @@
+---
+layout: page
+permalink: /honors/
+title: honors & achievements
+nav: true
+nav_order: 6
+description: School academy and global academy — courses and certificates.
+---
+
+{% assign honors = site.data.honors %}
+
+<div class="honors-switch">
+  <a href="#school-academy" class="honors-switch-btn">🏫 School Academy</a>
+  <a href="#global-academy" class="honors-switch-btn">🌐 Global Academy</a>
+</div>
+
+<h2 id="school-academy" class="honors-title">🏫 School Academy</h2>
+
+<div class="honors-grid">
+  {% for item in honors.school %}
+    <div class="card honors-card">
+      <div class="card-body">
+        <div class="honors-label">
+          {% if item.icon %}<i class="{{ item.icon }}"></i>{% endif %}
+          {{ item.label }}
+        </div>
+        {% if item.value and item.value != "" %}
+          <div class="honors-value{% if item.value == 'To be updated' %} honors-tbu{% endif %}">{{ item.value }}</div>
+        {% else %}
+          <div class="honors-value honors-tbu">To be updated</div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<h2 id="global-academy" class="honors-title">🌐 Global Academy</h2>
+<p class="honors-note">Online courses and certificates.</p>
+
+{% for group in honors.global %}
+  <div class="honors-provider">
+    <h3 class="honors-provider-name">
+      {% if group.logo %}
+        {% if group.logo contains '://' %}
+          <img src="{{ group.logo }}" alt="{{ group.provider }} logo" class="honors-logo" loading="lazy">
+        {% else %}
+          <i class="{{ group.logo }} honors-logo-icon"></i>
+        {% endif %}
+      {% endif %}
+      {{ group.provider }}
+    </h3>
+
+    {% if group.courses and group.courses.size > 0 %}
+      <div class="honors-grid">
+        {% for c in group.courses %}
+          <div class="card honors-card">
+            {% if c.image and c.image != "" %}
+              <img src="{{ c.image | relative_url }}" alt="{{ c.name }} certificate" class="honors-cert-img" loading="lazy">
+            {% endif %}
+            <div class="card-body">
+              <div class="honors-course">{{ c.name }}</div>
+              {% if c.date %}<div class="honors-date">{{ c.date }}</div>{% endif %}
+              {% if c.url and c.url != "" %}
+                <a href="{{ c.url }}" target="_blank" rel="noopener" class="honors-link">View certificate →</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="honors-tbu honors-empty">To be updated</div>
+    {% endif %}
+  </div>
+{% endfor %}

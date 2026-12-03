@@ -1,0 +1,32 @@
+# Honors & Achievements page data (edit in Pages CMS under "Honors", or here).
+# Write "To be updated" for anything not ready yet.
+
+school:
+  - label: School Name
+    icon: fa-solid fa-building-columns
+    value: To be updated
+  - label: Major
+    icon: fa-solid fa-graduation-cap
+    value: To be updated
+  - label: GPA
+    icon: fa-solid fa-chart-line
+    value: To be updated
+
+# One group per provider. Leave "courses" empty to show "To be updated".
+# Course fields: name, date (like 2026-11), url (certificate link), image (like assets/img/certs/x.jpg)
+global:
+  - provider: Hugging Face
+    logo: https://cdn.simpleicons.org/huggingface
+    courses: []
+  - provider: NVIDIA
+    logo: https://cdn.simpleicons.org/nvidia
+    courses: []
+  - provider: AMD
+    logo: https://cdn.simpleicons.org/amd
+    courses: []
+  - provider: AWS
+    logo: fa-brands fa-aws
+    courses: []
+  - provider: Google
+    logo: https://cdn.simpleicons.org/google
+    courses: []

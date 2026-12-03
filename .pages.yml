@@ -10,6 +10,10 @@ media:
     label: Project images
     input: assets/img/projects
     output: assets/img/projects
+  - name: cert_images
+    label: Certificate images
+    input: assets/img/certs
+    output: assets/img/certs
 
 content:
   - name: posts
@@ -153,6 +157,58 @@ content:
           preserve:
             - { start: "{{", end: "}}" }
             - { start: "{%", end: "%}" }
+
+  - name: honors
+    label: Honors
+    icon: award-01
+    type: file
+    path: _data/honors.yml
+    fields:
+      - name: school
+        label: School Academy
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Name (e.g. GPA)
+            type: string
+          - name: icon
+            label: Icon (Font Awesome class)
+            type: string
+          - name: value
+            label: Value
+            type: string
+            default: To be updated
+      - name: global
+        label: Global Academy (providers)
+        type: object
+        list: true
+        fields:
+          - name: provider
+            label: Provider
+            type: string
+          - name: logo
+            label: Logo (image URL or Font Awesome class)
+            type: string
+          - name: courses
+            label: Courses
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Course name
+                type: string
+              - name: date
+                label: Date (e.g. 2026-11)
+                type: string
+              - name: url
+                label: Certificate link
+                type: string
+              - name: image
+                label: Certificate image
+                type: image
+                options:
+                  media: cert_images
 
 settings:
   content:

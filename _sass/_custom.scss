@@ -169,3 +169,122 @@ article {
     transform: none;
   }
 }
+
+/* ---------- Honors page ---------- */
+.honors-switch {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 24px;
+}
+
+.honors-switch-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--site-card-border);
+  background: var(--global-card-bg-color);
+  color: var(--global-theme-color) !important;
+  box-shadow: var(--site-card-shadow);
+  text-decoration: none !important;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.honors-switch-btn:hover {
+  box-shadow: var(--site-card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.honors-title {
+  margin-top: 28px;
+  scroll-margin-top: 80px;
+}
+
+.honors-note {
+  color: var(--global-text-color-light);
+}
+
+.honors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 12px 0 20px;
+}
+
+.honors-card {
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  overflow: hidden;
+}
+
+.honors-label {
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 6px;
+
+  i {
+    color: var(--global-theme-color);
+    margin-right: 6px;
+  }
+}
+
+.honors-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.honors-tbu {
+  color: var(--global-text-color-light);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.honors-empty {
+  padding: 14px 18px;
+  border: 1px dashed var(--site-card-border);
+  border-radius: 14px;
+  margin: 10px 0 20px;
+}
+
+.honors-provider-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  margin-top: 18px;
+}
+
+.honors-logo {
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #ffffff; /* keeps brand-colored logos readable in dark mode */
+}
+
+.honors-logo-icon {
+  font-size: 26px;
+  color: var(--global-text-color);
+}
+
+.honors-cert-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.honors-course {
+  font-weight: 600;
+}
+
+.honors-date {
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+  margin: 2px 0 8px;
+}
+
+.honors-link {
+  font-size: 0.95rem;
+}
