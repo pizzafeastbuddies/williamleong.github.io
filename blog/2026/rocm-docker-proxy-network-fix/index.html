@@ -26,7 +26,7 @@ huggingface-cli download meta-llama/Meta-Llama-3-8B <span class="se">\</span>
   /bin/bash
 </code></pre></div></div> <p><em>Inside this container, you can now safely run the <code class="language-plaintext highlighter-rouge">huggingface-cli download</code> command, and it will route through the proxy with sufficient file handles to complete the transfer.</em></p> <h4 id="4-the-ultimate-fallback-modelscope">4. The Ultimate Fallback: ModelScope</h4> <p>If the proxy channel remains persistently blocked due to strict corporate firewalls or GFW interference, the most reliable fallback for developers in restricted regions is to use <strong>ModelScope</strong>.</p> <p>ModelScope hosts mirrored versions of most popular open-source models on domestic servers, completely bypassing the need for international proxy routing:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>modelscope
 modelscope download <span class="nt">--model</span> Qwen/Qwen2-7B <span class="nt">--cache_dir</span> <span class="s2">"./models"</span>
-</code></pre></div></div> <h3 id="iv-conclusion">IV. Conclusion</h3> <p>Downloading large model weights in a CLI environment is less about the download speed and more about <strong>connection resilience and IP trust</strong>. By utilizing residential proxies to bypass CDN QoS, leveraging the resumable capabilities of <code class="language-plaintext highlighter-rouge">huggingface-cli</code>, and correctly injecting proxy variables and ulimits into your Docker runtime, you can eliminate the frustration of channel blocking.</p> <p>And remember, equipping your development machine with both NVIDIA and AMD GPUs ensures you are always prepared to navigate the complexities of both proprietary and open-source AI infrastructure.</p> <hr> <p><em>Have you encountered other network bottlenecks in your AI workflows? Share your troubleshooting strategies in the comments.</em></p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="https://williamleongblogs.hashnode.dev/my-first-hackathon-building-keyshield-blocking-secret-leaks-at-the-source" target="_blank" rel="noopener noreferrer">My First Hackathon: Building KeyShield, Blocking Secret Leaks At The Source</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="https://williamleongblogs.hashnode.dev/thoughts-after-my-first-hack" target="_blank" rel="noopener noreferrer">Thoughts after my first hack</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/dcomputing-future-thought-experiment/">Beyond the Cloud: The Limits of Centralization and the Rise of dComputing</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/the-decentralization-thesis/">The Decentralization Thesis: Why the Next Layer of Infrastructure Won't Be Owned</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/cloud-gpu-acceleration-amd/">The Convergence of Cloud and GPU Acceleration: A Deep Dive into AMD Developer Cloud and ROCm</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/rocm-certified-associate-thoughts/">Beyond the Hype: Reflections and Technical Realities After Passing the AMD ROCm Certified Associate</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/secret-scanning-ml-vs-regex/">Beyond Regex: The Evolution of Secret Scanning from Machine Learning to Context-Aware Agents</a> </li> </ul> <div id="giscus_thread" style="max-width: 930px; margin: 0 auto;"> <br> <script>
+</code></pre></div></div> <h3 id="iv-conclusion">IV. Conclusion</h3> <p>Downloading large model weights in a CLI environment is less about the download speed and more about <strong>connection resilience and IP trust</strong>. By utilizing residential proxies to bypass CDN QoS, leveraging the resumable capabilities of <code class="language-plaintext highlighter-rouge">huggingface-cli</code>, and correctly injecting proxy variables and ulimits into your Docker runtime, you can eliminate the frustration of channel blocking.</p> <p>And remember, equipping your development machine with both NVIDIA and AMD GPUs ensures you are always prepared to navigate the complexities of both proprietary and open-source AI infrastructure.</p> <hr> <p><em>Have you encountered other network bottlenecks in your AI workflows? Share your troubleshooting strategies in the comments.</em></p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="https://williamleongblogs.hashnode.dev/my-first-hackathon-building-keyshield-blocking-secret-leaks-at-the-source" target="_blank" rel="noopener noreferrer">My First Hackathon: Building KeyShield, Blocking Secret Leaks At The Source</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="https://williamleongblogs.hashnode.dev/thoughts-after-my-first-hack" target="_blank" rel="noopener noreferrer">Thoughts after my first hack</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/wsl2-docker-rocm-network-conflict/">When the Handshake Fails: Debugging WSL2, Docker, and ROCm on Non-AMD Hardware</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/local-gpus-vs-cloud-api-the-rocm-workflow/">Local GPUs vs. Cloud APIs: A ROCm Developer's Workflow for Cost-Effective AI</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/mastering-prompt-engineering-reasoning-paradigms/">Mastering Prompt Engineering: From Linear CoT to Graph of Thoughts</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/beyond-the-3-as-cloud-architecture-evolution/">Beyond the 3 As: Rethinking Cloud Architecture in the Age of AI Agents</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/cloud-limits-and-edge-ai-robotics/">Beyond the Cloud: The Inevitable Shift to Edge AI and Embedded Robotics</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/agent-authorization-mcp-and-web-automation/">Agent Authorization, MCP, and the Web: A Tale of Two Automation Paradigms</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/from-regex-to-agents-web-interaction/">From Regex to Agents: The Evolution of Web Interaction and the Power of Authorization</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/williamleong.github.io/blog/2026/dcomputing-future-thought-experiment/">Beyond the Cloud: The Limits of Centralization and the Rise of dComputing</a> </li> </ul> <div id="giscus_thread" style="max-width: 930px; margin: 0 auto;"> <br> <script>
     (function setupGiscus() {
       function determineGiscusTheme() {
         var theme = localStorage.getItem("theme") || document.documentElement.getAttribute("data-theme") || "system";
@@ -106,7 +106,84 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/williamleong.github.io/cv/";
           },
-        },{id: "post-beyond-the-cloud-the-limits-of-centralization-and-the-rise-of-dcomputing",
+        },{id: "post-when-the-handshake-fails-debugging-wsl2-docker-and-rocm-on-non-amd-hardware",
+        
+          title: "When the Handshake Fails: Debugging WSL2, Docker, and ROCm on Non-AMD Hardware",
+        
+        description: "A deep dive into the networking and hardware conflicts encountered when running AMD ROCm containers on an Intel-based WSL2 environment, and why native hardware sometimes wins.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/wsl2-docker-rocm-network-conflict/";
+          
+        },
+      },{id: "post-local-gpus-vs-cloud-apis-a-rocm-developer-39-s-workflow-for-cost-effective-ai",
+        
+          title: "Local GPUs vs. Cloud APIs: A ROCm Developer's Workflow for Cost-Effective AI",
+        
+        description: "An in-depth analysis of the trade-offs between local discrete GPUs and cloud computing, featuring a practical guide on using AMD Token Lab API keys for cost-effective AI workflows.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/local-gpus-vs-cloud-api-the-rocm-workflow/";
+          
+        },
+      },{id: "post-mastering-prompt-engineering-from-linear-cot-to-graph-of-thoughts",
+        
+          title: "Mastering Prompt Engineering: From Linear CoT to Graph of Thoughts",
+        
+        description: "A deep dive into the evolution of prompt engineering paradigms, exploring Chain-of-Thought, Program-of-Thoughts, Tree of Thoughts, and Graph of Thoughts, along with top course recommendations.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/mastering-prompt-engineering-reasoning-paradigms/";
+          
+        },
+      },{id: "post-beyond-the-3-as-rethinking-cloud-architecture-in-the-age-of-ai-agents",
+        
+          title: "Beyond the 3 As: Rethinking Cloud Architecture in the Age of AI Agents...",
+        
+        description: "An in-depth analysis of the traditional IaaS, PaaS, and SaaS models, their limitations in the modern AI era, and a proposal for a new unified cloud architecture driven by AI Agents and the Model Context Protocol (MCP).",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/beyond-the-3-as-cloud-architecture-evolution/";
+          
+        },
+      },{id: "post-beyond-the-cloud-the-inevitable-shift-to-edge-ai-and-embedded-robotics",
+        
+          title: "Beyond the Cloud: The Inevitable Shift to Edge AI and Embedded Robotics",
+        
+        description: "An in-depth analysis of the physical limits of cloud computing, the bandwidth wall, and the transition toward deploying lightweight LLMs on embedded boards and robots.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/cloud-limits-and-edge-ai-robotics/";
+          
+        },
+      },{id: "post-agent-authorization-mcp-and-the-web-a-tale-of-two-automation-paradigms",
+        
+          title: "Agent Authorization, MCP, and the Web: A Tale of Two Automation Paradigms",
+        
+        description: "Exploring the evolution from Python regex scraping to AI-driven browser automation, comparing the lack of official LinkedIn MCP with GitHub's official MCP Server, and analyzing the power of agent authorization.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/agent-authorization-mcp-and-web-automation/";
+          
+        },
+      },{id: "post-from-regex-to-agents-the-evolution-of-web-interaction-and-the-power-of-authorization",
+        
+          title: "From Regex to Agents: The Evolution of Web Interaction and the Power of...",
+        
+        description: "A deep dive into the evolution of web scraping—from Python regex to AI-driven agents—exploring how authorization transforms passive data extraction into active web manipulation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/williamleong.github.io/blog/2026/from-regex-to-agents-web-interaction/";
+          
+        },
+      },{id: "post-beyond-the-cloud-the-limits-of-centralization-and-the-rise-of-dcomputing",
         
           title: "Beyond the Cloud: The Limits of Centralization and the Rise of dComputing",
         
