@@ -91,6 +91,11 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Rebuild CV PDF from _data/cv.yml
+        continue-on-error: true # if it fails, the committed PDF is used
+        run: |
+          pip3 install pyyaml
+          python3 _tools/cv_pdf.py
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick

@@ -118,7 +118,7 @@ def build_html(cv):
     css = """
 @page { size: A4; margin: 14mm 15mm; }
 * { box-sizing: border-box; }
-body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; color: #2f3a3a; font-size: 10pt; line-height: 1.45; margin: 0; }
+body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif; color: #2f3a3a; font-size: 10pt; line-height: 1.45; margin: 0; }
 a { color: #3f7d6f; text-decoration: none; }
 header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
 header img { width: 92px; height: 112px; object-fit: cover; object-position: center 25%; border-radius: 8px; border: 1px solid #d7e5e0; }
@@ -167,8 +167,9 @@ def main():
     pdf = ROOT / "assets/pdf/William_Leong_CV.pdf"
     with tempfile.TemporaryDirectory() as prof:
         subprocess.run(
-            [browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={prof}",
-             "--virtual-time-budget=5000", f"--print-to-pdf={pdf}", html_path.as_uri()],
+            [browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={prof}"]
+            + (["--no-sandbox"] if sys.platform.startswith("linux") else [])
+            + ["--virtual-time-budget=5000", f"--print-to-pdf={pdf}", html_path.as_uri()],
             check=True, capture_output=True,
         )
     print("wrote", pdf)
