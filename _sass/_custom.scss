@@ -288,3 +288,17 @@ article {
 .honors-link {
   font-size: 0.95rem;
 }
+
+/* ---------- Privacy notice at the bottom of every page ---------- */
+.site-notice {
+  display: inline-block;
+  margin-top: 6px;
+  color: #9aa3a1;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .site-notice {
+  color: #6f7390;
+}

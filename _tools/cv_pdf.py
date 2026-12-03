@@ -116,7 +116,10 @@ def build_html(cv):
     out.append(section("fa-solid fa-screwdriver-wrench", "Skills", "<ul>" + "".join(skills) + "</ul>"))
 
     css = """
-@page { size: A4; margin: 14mm 15mm; }
+@page {
+  size: A4; margin: 14mm 15mm 16mm;
+  @bottom-center { content: "DO NOT SHARE MY INFORMATION WITHOUT MY PERMISSION"; color: #a0a8a6; font-size: 7.5pt; letter-spacing: .08em; font-family: Arial, sans-serif; }
+}
 * { box-sizing: border-box; }
 body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif; color: #2f3a3a; font-size: 10pt; line-height: 1.45; margin: 0; }
 a { color: #3f7d6f; text-decoration: none; }
