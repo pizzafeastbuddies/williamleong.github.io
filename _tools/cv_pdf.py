@@ -11,6 +11,7 @@ Usage (from the repo root):
 
 import html
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -54,6 +55,69 @@ def section(icon, title, inner):
     return f'<h2><i class="{icon}"></i> {e(title)}</h2>{inner}'
 
 
+SECTION_ICONS = {
+    "Education": "fa-solid fa-graduation-cap",
+    "Research Interests": "fa-solid fa-lightbulb",
+    "Research Experience": "fa-solid fa-flask",
+    "Independent Study": "fa-solid fa-book-open",
+    "Projects": "fa-solid fa-code-branch",
+    "Skills": "fa-solid fa-screwdriver-wrench",
+    "Relevant Coursework": "fa-solid fa-list-check",
+    "Publications and Preprints": "fa-solid fa-file-lines",
+    "Honors and Awards": "fa-solid fa-trophy",
+    "Certificates": "fa-solid fa-award",
+    "Leadership and Service": "fa-solid fa-people-group",
+    "Languages": "fa-solid fa-language",
+}
+
+# Text that marks an unfinished line. Such lines show on the website but not in the PDF.
+PLACEHOLDER = re.compile(r"to be (added|confirmed)", re.I)
+
+
+def is_placeholder(text):
+    return bool(PLACEHOLDER.search(str(text or "")))
+
+
+def real_highlights(items):
+    return [h for h in (items or []) if h and not is_placeholder(h)]
+
+
+def render_section(title, items):
+    """Return the HTML body of one section, or "" if nothing real is left to show."""
+    body = ""
+    if title == "Languages" and any(is_placeholder(i.get("summary")) for i in items):
+        return ""  # a half-filled language list would look like a missing language
+    for it in items:
+        if "institution" in it:
+            sub = ", ".join(x for x in [it.get("studyType"), it.get("area")] if x)
+            body += entry_title(e(it["institution"]), e(span(it.get("start_date"), it.get("end_date"))))
+            body += f'<p class="sub">{e(sub)}</p>' + bullets(real_highlights(it.get("highlights")))
+        elif "issuer" in it:
+            body += entry_title(e(it["name"]), e(fmt_date(it.get("date")))) + f'<p class="sub">{e(it.get("issuer", ""))}</p>'
+        elif "awarder" in it:
+            body += entry_title(e(it["title"]), e(fmt_date(it.get("date")))) + f'<p class="sub">{e(it.get("awarder", ""))}</p>'
+        elif "keywords" in it:
+            body += f"<li><b>{e(it['name'])}:</b> {e(it['keywords'])}</li>"
+        elif "name" in it and "summary" in it and title == "Languages":
+            body += f"<li><b>{e(it['name'])}:</b> {e(it['summary'])}</li>"
+        elif "name" in it:  # projects
+            url = it.get("url")
+            right = f'<a href="{e(url)}">{e(url.replace("https://", ""))}</a>' if url else e(span(it.get("start_date"), it.get("end_date")))
+            body += entry_title(e(it["name"]), right)
+            body += f'<p class="sub">{e(it.get("summary", ""))}</p>' + bullets(real_highlights(it.get("highlights")))
+        elif "label" in it:
+            if is_placeholder(it.get("details")):
+                continue
+            body += f"<p class='sub'><b>{e(it['label'])}:</b> {e(it.get('details', ''))}</p>"
+        elif "bullet" in it:
+            if is_placeholder(it["bullet"]):
+                continue
+            body += f"<li>{e(it['bullet'])}</li>"
+    if body and ("<li><b>" in body or body.startswith("<li>")) and "entry-title" not in body:
+        body = f"<ul>{body}</ul>"
+    return body
+
+
 def build_html(cv):
     s = cv["sections"]
     links = {"GitHub": "https://github.com/", "LinkedIn": "https://www.linkedin.com/in/", "X": "https://x.com/"}
@@ -80,40 +144,11 @@ def build_html(cv):
         f'</div><img alt="avatar" src="{avatar}"></header>',
     ]
 
-    edu = ""
-    for it in s.get("Education", []):
-        sub = ", ".join(x for x in [it.get("studyType"), it.get("area")] if x)
-        edu += entry_title(e(it["institution"]), e(span(it.get("start_date"), it.get("end_date"))))
-        edu += f'<p class="sub">{e(sub)}</p>' + bullets(it.get("highlights"))
-    out.append(section("fa-solid fa-graduation-cap", "Education", edu))
-
-    exp = ""
-    for it in s.get("Experience", []):
-        exp += entry_title(f'{e(it["position"])} – {e(it["company"])}', e(span(it.get("start_date"), it.get("end_date"))))
-        if it.get("summary"):
-            exp += f'<p class="sub">{e(it["summary"])}</p>'
-        exp += bullets(it.get("highlights"))
-    if exp:
-        out.append(section("fa-solid fa-briefcase", "Hackathons & Open Source", exp))
-
-    proj = ""
-    for it in s.get("Projects", []):
-        url = it.get("url")
-        right = f'<a href="{e(url)}">{e(url.replace("https://", ""))}</a>' if url else ""
-        proj += entry_title(e(it["name"]), right)
-        proj += f'<p class="sub">{e(it.get("summary", ""))}</p>' + bullets(it.get("highlights"))
-    out.append(section("fa-solid fa-code-branch", "Projects", proj))
-
-    cert = ""
-    for it in s.get("Certificates", []):
-        cert += entry_title(e(it["name"]), e(fmt_date(it.get("date")))) + f'<p class="sub">{e(it.get("issuer", ""))}</p>'
-    for it in s.get("Awards", []):
-        cert += entry_title(e(it["title"]), e(fmt_date(it.get("date")))) + f'<p class="sub">{e(it.get("awarder", ""))}</p>'
-    out.append(section("fa-solid fa-award", "Certifications & Awards", cert))
-
-    skills = [f"<li><b>{e(it['name'])}:</b> {e(it.get('keywords', ''))}</li>" for it in s.get("Skills", [])]
-    skills += [f"<li><b>{e(it['name'])} interests:</b> {e(it.get('keywords', ''))}</li>" for it in s.get("Interests", [])]
-    out.append(section("fa-solid fa-screwdriver-wrench", "Skills", "<ul>" + "".join(skills) + "</ul>"))
+    # Sections are written in the order they appear in _data/cv.yml.
+    for title, items in s.items():
+        body = render_section(title, items or [])
+        if body:
+            out.append(section(SECTION_ICONS.get(title, "fa-solid fa-circle"), title, body))
 
     css = """
 @page {

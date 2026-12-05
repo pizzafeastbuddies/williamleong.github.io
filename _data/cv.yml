@@ -1,10 +1,15 @@
+# CV data for the website CV page and the PDF (_tools/cv_pdf.py).
+# Sections appear in this order. A section whose only text is "To be added." is a
+# placeholder: it shows on the website and is left out of the PDF.
+# Never fill a placeholder with anything that is not true.
+
 cv:
   name: William Leong
   label: Computer Science Undergraduate | AMD ROCm Certified Associate
   email: williamleongexclusive@gmail.com
   location: Zhengzhou, Henan, China
   image: ""
-  summary: Undergraduate in Computer Science (Embedded Systems), previously Network Engineering (Cloud Computing). Interested in developer security, cloud infrastructure, GPU-accelerated computing, large language models, edge AI and Trustworthy AI. Builder of KeyShield, a Git pre-commit hook that blocks leaked secrets.
+  summary: First-year Computer Science undergraduate (Embedded Systems) at Zhengzhou University of Light Industry. I am learning machine learning and large language models through self-study and hands-on projects, with interests in machine learning and deep learning, LLMs, and AI systems and infrastructure.
 
   social_networks:
     - network: GitHub
@@ -23,8 +28,7 @@ cv:
         start_date: 2026-09
         end_date: 2030-09
         highlights:
-          - "Switched from Network Engineering (Cloud Computing) to Computer Science (Embedded Systems)."
-          - "Campus: Member of the AI+X Innovation Society and core member of its competition team."
+          - "Changed major from Network Engineering (Cloud Computing) to Computer Science (Embedded Systems)."
 
       - institution: Zhengzhou No. 4 High School
         location: Zhengzhou, China
@@ -32,89 +36,118 @@ cv:
         start_date: 2023-08
         end_date: 2026-06
 
-    Experience:
-      - company: Kiroween Hackathon 2026
-        position: Team Leader
-        location: Online
-        start_date: 2026-11
-        end_date: 2026-12
-        summary: Led a team building Tritobol, a local-first token optimizer for LLM prompts.
-        highlights:
-          - "Set up the team's GitHub account and repository (pizzafeastbuddies)."
+    Research Interests:
+      - bullet: "Machine learning and deep learning"
+      - bullet: "Large language models"
+      - bullet: "AI systems and AI infrastructure"
+      - bullet: "Exploring trustworthy and explainable AI as a possible later focus"
 
-      - company: AMD AI League (lablab.ai)
-        position: Participant
-        location: Online
-        start_date: 2026-11
-        end_date: 2026-12
-        summary: Built WebScout, a retrieval agent with an optional AMD ROCm vLLM stack.
+    Research Experience:
+      - label: Status
+        details: To be added.
 
-      - company: AMD Developer Hackathon ACT III (lablab.ai)
-        position: Participant
-        location: Online
-        start_date: 2026-10
-        end_date: 2026-10
-        summary: Built KeyShield, a Git pre-commit hook that blocks leaked secrets. Earned a Certificate of Completion.
-
-      - company: BetterLeaks (open source)
-        position: Contributor
-        location: Online
-        start_date: 2026-11
-        end_date: 2026-11
-        summary: "Built a prefilter shim to stop a Terraform false positive in the BetterLeaks secret scanner (PR #427)."
+    Independent Study:
+      - label: Building large language models from scratch
+        details: Ongoing self-study using educational resources and hands-on implementation. This is independent learning, not formal research.
 
     Projects:
       - name: KeyShield
-        summary: A Git pre-commit hook security tool that scans for API keys and sensitive secrets and blocks them before code is pushed to remote repositories.
+        summary: A Git pre-commit hook that scans staged changes for API keys and other secrets and blocks the commit before the code reaches a remote repository.
+        start_date: 2026-10
+        end_date: 2026-10
         highlights:
-          - Built with Python, Git and shell scripting
-
-      - name: WebScout
-        url: https://github.com/pizzafeastbuddies/WebScout
-        summary: Retrieval agent built for the AMD AI League hackathon, with an optional AMD ROCm vLLM stack.
-        highlights:
-          - Docker deployment and GPU health checks
+          - "Problem: developers can leak credentials by accident when they push code."
+          - "My part: designed the overall architecture. Built with help from an AI coding agent, which I reviewed and edited by hand."
+          - "Built with Python, Git hooks and shell scripting for the AMD Developer Hackathon ACT III."
+          - "Public repository link: to be added."
 
       - name: Tritobol
         url: https://github.com/pizzafeastbuddies/tritobol-token_optimizer-
-        summary: Token optimizer web app for LLM prompts, built as a team at the Kiroween hackathon.
+        summary: A local-first tool that trims repeated text from LLM prompts so they fit a token budget. It has a command-line interface and a local web interface.
+        start_date: 2026-11
+        end_date: 2026-12
+        highlights:
+          - "Removes repeated text and whitespace noise. If a hard token budget is still exceeded, it keeps the newest tokens. It does not summarize or rewrite content."
+          - "Finds emails, phone numbers and personal names locally and replaces them with tags. Credential-shaped values can be masked."
+          - "Includes a small reproducible benchmark on three synthetic examples. No performance claims are made."
+          - "Team project for the Kiroween 2026 hackathon. I led the team."
+          - "My individual contributions: to be added."
+
+      - name: WebScout
+        url: https://github.com/pizzafeastbuddies/WebScout
+        summary: Answers a question from web pages and shows its evidence. Each answer is copied word for word from a real page, and the system abstains when no page holds a good answer.
+        start_date: 2026-11
+        end_date: 2026-12
+        highlights:
+          - "Seven-step pipeline: understand, discover, fetch, extract, select, verify, format. Written in TypeScript with a React web interface and Vitest tests."
+          - "No AI model is needed. An optional client can call a model server on an AMD ROCm GPU."
+          - "Built for the AMD AI League hackathon."
+          - "My individual contributions: to be added."
+
+      - name: Meridian
+        summary: Explores the relationship between decentralized AI infrastructure and machine learning.
+        highlights:
+          - "Status: in development, preparing for a beta release. Not yet released."
+          - "My part, approach and repository link: to be added."
+
+      - name: BetterLeaks contribution (open source)
+        summary: "Opened a pull request with a small prefilter shim as a temporary workaround for a hard-to-match Terraform pattern (related to issue #427 in the BetterLeaks secret scanner)."
+        start_date: 2026-11
+        end_date: 2026-11
+        highlights:
+          - "Status of the pull request: to be confirmed."
+
+    Skills:
+      - name: Programming
+        icon: fa-solid fa-code
+        keywords: "Python, JavaScript, HTML5, Shell scripting"
+      - name: Tools
+        icon: fa-solid fa-screwdriver-wrench
+        keywords: "Git, Docker"
+      - name: Machine learning
+        icon: fa-solid fa-brain
+        keywords: "PyTorch, Prompt engineering"
+      - name: GPU computing
+        icon: fa-solid fa-microchip
+        keywords: "AMD ROCm, HIP programming, GPU-accelerated computing"
+
+    Relevant Coursework:
+      - label: Status
+        details: To be added.
+
+    Publications and Preprints:
+      - label: Status
+        details: To be added.
+
+    Honors and Awards:
+      - title: Certificate of Completion, AMD Developer Hackathon ACT III
+        date: 2026-10
+        awarder: LabLab.ai
 
     Certificates:
       - name: ROCm Certified Associate (valid until Nov 2028)
         date: 2026-11
         issuer: AMD
-        url: https://www.credly.com
+        icon: fa-solid fa-certificate
+      - name: Introduction to AI on AMD AI PC
+        date: 2026-11
+        issuer: AMD Academy & AMD University Program
+        icon: fa-solid fa-certificate
+      - name: Introduction to Prompting
+        date: 2026-11
+        issuer: AMD Academy & AMD University Program
+        icon: fa-solid fa-certificate
+      - name: ChatGPT, Ethereum & Web3 Learning Program (Stage 1, Ethereum Foundations)
+        date: 2026-11
+        issuer: ChatGPT
         icon: fa-solid fa-certificate
 
-    Awards:
-      - title: Certificate of Completion, AMD Developer Hackathon ACT III
-        date: 2026-10
-        awarder: LabLab.ai
-      - title: Certificate of Completion, AMD Learning Program (Introduction to AI on AMD AI PC)
-        date: 2026-11
-        awarder: AMD Academy & AMD University Program
-      - title: Certificate of Completion, AMD Learning Program (Introduction to Prompting)
-        date: 2026-11
-        awarder: AMD Academy & AMD University Program
-      - title: Certificate of Achievement, ChatGPT Ethereum & Web3 Learning Program (Stage 1, Ethereum Foundations)
-        date: 2026-11
-        awarder: ChatGPT
+    Leadership and Service:
+      - bullet: "Team leader, Kiroween Hackathon 2026: led the Tritobol team (Nov to Dec 2026)."
+      - bullet: "Member of the AI+X Innovation Society and core member of its competition team, Zhengzhou University of Light Industry. Dates to be added."
 
-    Skills:
-      - name: AMD ROCm
-        icon: fa-solid fa-microchip
-        keywords: "ROCm Development, HIP Programming, AMD GPU Architecture, AI Workload Optimization, HPC Application Development"
-      - name: AI and GPU Computing
-        icon: fa-solid fa-bolt
-        keywords: "GPU-accelerated Computing, AI on AMD AI PC, Prompt Engineering"
-      - name: Programming
-        icon: fa-solid fa-code
-        keywords: "Python, Git, Shell scripting, Docker"
-      - name: Personal
-        icon: fa-solid fa-user
-        keywords: "Self-taught with discipline, Handling complex issues"
-
-    Interests:
-      - name: Research
-        icon: fa-solid fa-tag
-        keywords: "Developer Security, Cloud Infrastructure, Large Language Models, Edge AI, Trustworthy AI"
+    Languages:
+      - name: Chinese
+        summary: Native speaker
+      - name: English
+        summary: Official test score to be added
