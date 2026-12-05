@@ -9,12 +9,12 @@ last_name: Leong
 contact_note: >
   Email is the best way to reach me. I'm open to technical discussions, project collaboration and learning opportunities.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  William Leong. Computer Science undergraduate, AMD ROCm Certified Associate, working on developer security, GPU computing and trustworthy AI.
+  William Leong. Computer Science undergraduate and AMD ROCm Certified Associate, learning machine learning, large language models and AI systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   <br><span class="site-notice">DO NOT SHARE MY INFORMATION WITHOUT MY PERMISSION</span>
-keywords: William Leong, ROCm, AMD, GPU computing, HIP, developer security, trustworthy AI, LLM, portfolio # add your own keywords or leave empty
+keywords: William Leong, machine learning, deep learning, LLM, AI systems, ROCm, AMD, GPU computing, HIP, developer security, portfolio # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 timezone: Asia/Shanghai # post dates without an offset are read as China time
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)

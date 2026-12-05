@@ -1,16 +1,20 @@
 ---
 layout: page
 title: Tritobol
-description: Token optimizer web app, built at the Kiroween hackathon
+description: Local-first token optimizer for LLM prompts, built at the Kiroween hackathon
 img: assets/img/linkedin/tritobol-readme.jpg
 importance: 2
 category: fun
 related_publications: false
 ---
 
-**Tritobol** is a local-first token optimizer for LLM prompts, built with my team at the Kiroween hackathon. It trims prompts to fit a token budget. We are adding a personal data filter that detects names, emails and phone numbers.
+**Problem.** Long prompts waste tokens on repeated text and noise. Tritobol trims a prompt so it fits a token budget, and it keeps the newest context when the text is still too long.
 
-I came back as team leader for Kiroween 2026, and we started with a plan on paper.
+**Approach.** Tritobol is a local Python tool with a command-line interface and a local web interface. It removes repeated text, whitespace noise and decorative separators. If a hard token budget is still exceeded, it slides the window forward so the newest tokens survive. It does **not** summarize or rewrite content. It finds emails, phone numbers and personal names locally and replaces them with tags by default, and it can mask credential-shaped values.
+
+**Evidence.** The repository includes a small reproducible benchmark on three synthetic examples. It checks token counts and whether listed phrases survive. It is not a representative test set, and I make no performance claims.
+
+**Status and my part.** A team project for the Kiroween 2026 hackathon. I led the team and planned the project on paper. My individual contributions: to be added.
 
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">

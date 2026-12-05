@@ -6,7 +6,7 @@
 
 Hi, I'm **William Leong**, a Computer Science (Embedded Systems) undergraduate at Zhengzhou University of Light Industry and an **AMD ROCm Certified Associate**.
 
-My interests are developer security, cloud infrastructure, GPU-accelerated computing, large language models, edge AI and trustworthy AI.
+I am learning machine learning and deep learning, large language models, and AI systems and infrastructure.
 
 ## What's on the site
 

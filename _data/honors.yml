@@ -4,10 +4,10 @@
 school:
   - label: School Name
     icon: fa-solid fa-building-columns
-    value: To be updated
+    value: Zhengzhou University of Light Industry
   - label: Major
     icon: fa-solid fa-graduation-cap
-    value: To be updated
+    value: Computer Science and Technology (Embedded Systems)
   - label: GPA
     icon: fa-solid fa-chart-line
     value: To be updated
