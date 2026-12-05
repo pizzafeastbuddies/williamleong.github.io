@@ -12,7 +12,7 @@ related_publications: false
 
 **Approach.** A seven-step pipeline: understand the question, discover pages, fetch them, extract possible answers from tables, structured data and text, select the best one, verify it against the page text, and format the answer with its evidence. It is written in TypeScript, with a React web interface and tests in Vitest.
 
-**Models and hardware.** The engine needs no AI model, API key or paid service. A client for an OpenAI-compatible server is included as an option, with a documented stack for running a model server on an AMD ROCm GPU.
+**Where a model fits.** By default the engine retrieves pages and verifies each answer against the page text. It needs no AI model, API key or paid service. An optional model step is included: it asks an OpenAI-compatible server, such as vLLM on an AMD ROCm GPU, to copy one exact value from numbered passages and cite the passage. If that step fails or finds nothing, the pipeline falls back to the verified answer. The default pipeline does not use it.
 
 **Status.** Built for the AMD AI League hackathon (November to December 2026), with Docker and nginx deployment files. My individual contributions: to be added.
 

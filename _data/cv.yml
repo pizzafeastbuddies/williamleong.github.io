@@ -40,7 +40,6 @@ cv:
       - bullet: "Machine learning and deep learning"
       - bullet: "Large language models"
       - bullet: "AI systems and AI infrastructure"
-      - bullet: "Exploring trustworthy and explainable AI as a possible later focus"
 
     Research Experience:
       - label: Status
@@ -80,7 +79,7 @@ cv:
         end_date: 2026-12
         highlights:
           - "Seven-step pipeline: understand, discover, fetch, extract, select, verify, format. Written in TypeScript with a React web interface and Vitest tests."
-          - "No AI model is needed. An optional client can call a model server on an AMD ROCm GPU."
+          - "Retrieves pages and verifies each answer against the page text with no AI model by default. An optional model step, through an OpenAI-compatible server such as vLLM on an AMD ROCm GPU, can pick the answer from numbered passages. It is not used by the default pipeline."
           - "Built for the AMD AI League hackathon."
           - "My individual contributions: to be added."
 
@@ -148,6 +147,6 @@ cv:
 
     Languages:
       - name: Chinese
-        summary: Native speaker
+        summary: To be added.
       - name: English
-        summary: Official test score to be added
+        summary: To be added. Official test score, when available.

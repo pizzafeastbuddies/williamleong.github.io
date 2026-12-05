@@ -27,7 +27,7 @@ latest_posts:
 
 Hi, I'm **William Leong**, a first-year Computer Science undergraduate (Embedded Systems) at Zhengzhou University of Light Industry. I started in Network Engineering (Cloud Computing) and changed majors.
 
-**Research interests.** I am learning machine learning and deep learning, large language models, and AI systems and infrastructure. I am also curious about trustworthy and explainable AI, and I may focus on it later.
+**Research interests.** I am learning machine learning and deep learning, large language models, and AI systems and infrastructure.
 
 **How I learn.** Alongside my courses I study on my own. I am working through building large language models from scratch, using educational resources and hands-on implementation. This is self-study, not formal research. In November 2026 I became an **AMD ROCm Certified Associate** after 75 days of study.
 

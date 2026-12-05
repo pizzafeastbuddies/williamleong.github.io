@@ -70,6 +70,10 @@ SECTION_ICONS = {
     "Languages": "fa-solid fa-language",
 }
 
+# The website theme only formats sections it knows ("Skills", "Certificates"), so the
+# data keeps those names. The PDF can show the names used for research applications.
+DISPLAY_TITLES = {"Skills": "Technical Skills", "Certificates": "Certifications"}
+
 # Text that marks an unfinished line. Such lines show on the website but not in the PDF.
 PLACEHOLDER = re.compile(r"to be (added|confirmed)", re.I)
 
@@ -148,7 +152,8 @@ def build_html(cv):
     for title, items in s.items():
         body = render_section(title, items or [])
         if body:
-            out.append(section(SECTION_ICONS.get(title, "fa-solid fa-circle"), title, body))
+            shown = DISPLAY_TITLES.get(title, title)
+            out.append(section(SECTION_ICONS.get(title, "fa-solid fa-circle"), shown, body))
 
     css = """
 @page {
