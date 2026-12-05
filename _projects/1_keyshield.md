@@ -14,4 +14,6 @@ related_publications: false
 
 **My part.** I designed the overall architecture. I built it with help from an AI coding agent, and I reviewed and edited the generated code by hand. I describe the build in my [Hashnode post](https://williamleongblogs.hashnode.dev/my-first-hackathon-building-keyshield-blocking-secret-leaks-at-the-source).
 
-**Approach and status.** Built with Python, Git hooks and shell scripting for the AMD Developer Hackathon ACT III (October 2026). Public repository link: to be added.
+**Approach and status.** Built with Python, Git hooks and shell scripting for the AMD Developer Hackathon ACT III (October 2026).
+
+**Please note.** I built KeyShield on my GitHub account `memostudycode`. GitHub has suspended that account, so the repository and its history are unavailable for now. I have asked GitHub Support to review it. If the account is restored, I will add the link here.
