@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: repositories
-description: Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.
+description: My GitHub work. My earlier account, memostudycode, is suspended by GitHub, so it and its repositories are unavailable for now. My current work is on pizzafeastbuddies.
 nav: true
 nav_order: 4
 ---

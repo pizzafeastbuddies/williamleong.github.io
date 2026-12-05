@@ -58,7 +58,7 @@ cv:
           - "Problem: developers can leak credentials by accident when they push code."
           - "My part: designed the overall architecture. Built with help from an AI coding agent, which I reviewed and edited by hand."
           - "Built with Python, Git hooks and shell scripting for the AMD Developer Hackathon ACT III."
-          - "Public repository link: to be added."
+          - "Note: I built this on my GitHub account memostudycode. GitHub has suspended that account, so the repository and its history are unavailable for now."
 
       - name: Tritobol
         url: https://github.com/pizzafeastbuddies/tritobol-token_optimizer-
@@ -94,7 +94,7 @@ cv:
         start_date: 2026-11
         end_date: 2026-11
         highlights:
-          - "Status of the pull request: to be confirmed."
+          - "Note: I made this contribution from my GitHub account memostudycode. GitHub has suspended that account, so the pull request is not publicly visible and I cannot confirm its current status."
 
     Skills:
       - name: Programming
