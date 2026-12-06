@@ -122,6 +122,9 @@ cv:
       - title: Certificate of Completion, AMD Developer Hackathon ACT III
         date: 2026-10
         awarder: LabLab.ai
+      - title: Certificate of Completion, AMD AI League
+        date: 2026-12
+        awarder: LabLab.ai
 
     Certificates:
       - name: ROCm Certified Associate (valid until Nov 2028)
