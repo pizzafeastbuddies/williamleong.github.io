@@ -23,7 +23,46 @@ global:
     courses: []
   - provider: AMD
     logo: https://cdn.simpleicons.org/amd
-    courses: []
+    courses:
+      - name: ROCm Certified Associate (valid until Nov 2028)
+        date: 2026-11
+        url: https://www.credly.com/badges/4729622b-15f7-4a10-bf50-8bfefd7b8054
+        image: assets/img/certs/amd-rocm-certified-associate.jpg
+      - name: Introduction to AI on AMD AI PC
+        date: 2026-11
+        url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166315.pdf
+        image: assets/img/certs/amd-intro-ai-on-amd-ai-pc.jpg
+      - name: Introduction to Prompting
+        date: 2026-11
+        url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166317.pdf
+        image: assets/img/certs/amd-intro-to-prompting.jpg
+      - name: AI on AMD
+        date: 2026-12
+        url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166320.pdf
+        image: assets/img/certs/amd-ai-on-amd.jpg
+      - name: Hugging Face on AMD
+        date: 2026-12
+        url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166321.pdf
+        image: assets/img/certs/amd-hugging-face-on-amd.jpg
+      - name: Introduction to AI Agents
+        date: 2026-12
+        url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166324.pdf
+        image: assets/img/certs/amd-intro-to-ai-agents.jpg
+  - provider: Anthropic (Claude Academy)
+    logo: https://cdn.simpleicons.org/anthropic
+    courses:
+      - name: Claude 101
+        date: 2026-12
+        url: https://academy.claude.com/verify/0612d0a034246de460f3bab918a2dd8c
+        image: assets/img/certs/claude-101.jpg
+      - name: Claude Code 101
+        date: 2026-12
+        url: https://academy.claude.com/verify/f0e5b72214c1c5c70dcf338576975359
+        image: assets/img/certs/claude-code-101.jpg
+      - name: Introduction to Claude Cowork
+        date: 2026-12
+        url: https://academy.claude.com/verify/b0de9cf077bebb7b2d862bb05ea10766
+        image: assets/img/certs/claude-cowork.jpg
   - provider: AWS
     logo: fa-brands fa-aws
     courses: []
