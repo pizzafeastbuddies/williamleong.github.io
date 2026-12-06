@@ -13,7 +13,7 @@ Became an **AMD ROCm Certified Associate** after 75 days of self-study, from Sep
     {% include figure.liquid path="assets/img/linkedin/rocm-certified-associate-badge.jpg" title="AMD ROCm Certified Associate badge" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
-<div class="caption">AMD ROCm Certified Associate, issued by AMD (valid until Nov 2028).</div>
+<div class="caption">AMD ROCm Certified Associate, issued by AMD (valid until Nov 2028). <a href="https://www.credly.com/badges/4729622b-15f7-4a10-bf50-8bfefd7b8054" target="_blank" rel="noopener">Verify on Credly</a>.</div>
 
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">

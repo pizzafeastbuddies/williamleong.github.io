@@ -136,6 +136,30 @@ cv:
         date: 2026-11
         issuer: AMD Academy & AMD University Program
         icon: fa-solid fa-certificate
+      - name: AI on AMD
+        date: 2026-12
+        issuer: AMD AI Academy
+        icon: fa-solid fa-certificate
+      - name: Hugging Face on AMD
+        date: 2026-12
+        issuer: AMD AI Academy
+        icon: fa-solid fa-certificate
+      - name: Introduction to AI Agents
+        date: 2026-12
+        issuer: AMD AI Academy & AMD University Program
+        icon: fa-solid fa-certificate
+      - name: Claude 101
+        date: 2026-12
+        issuer: Anthropic (Claude Academy)
+        icon: fa-solid fa-certificate
+      - name: Claude Code 101
+        date: 2026-12
+        issuer: Anthropic (Claude Academy)
+        icon: fa-solid fa-certificate
+      - name: Introduction to Claude Cowork
+        date: 2026-12
+        issuer: Anthropic (Claude Academy)
+        icon: fa-solid fa-certificate
       - name: ChatGPT, Ethereum & Web3 Learning Program (Stage 1, Ethereum Foundations)
         date: 2026-11
         issuer: ChatGPT

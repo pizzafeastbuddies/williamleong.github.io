@@ -6,7 +6,7 @@ inline: false
 related_posts: false
 ---
 
-Completed the **AMD Developer Hackathon ACT III** (LabLab.ai, October 12 to 18, 2026), where I built KeyShield. I also finished the AMD Academy courses on AI on AMD AI PC and Prompting.
+Completed the **AMD Developer Hackathon ACT III** (LabLab.ai, October 12 to 18, 2026), where I built KeyShield.
 
 <div class="row mt-3">
   <div class="col-sm-6 mt-3 mt-md-0">
