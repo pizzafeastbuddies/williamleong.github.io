@@ -131,6 +131,14 @@ cv:
         date: 2026-11
         issuer: AMD
         icon: fa-solid fa-certificate
+      - name: AMD Developer Hackathon ACT III, Certificate of Completion
+        date: 2026-10
+        issuer: LabLab.ai
+        icon: fa-solid fa-certificate
+      - name: AMD AI League, Certificate of Completion
+        date: 2026-12
+        issuer: LabLab.ai
+        icon: fa-solid fa-certificate
       - name: Introduction to AI on AMD AI PC
         date: 2026-11
         issuer: AMD Academy & AMD University Program
