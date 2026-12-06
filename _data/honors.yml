@@ -28,6 +28,14 @@ global:
         date: 2026-11
         url: https://www.credly.com/badges/4729622b-15f7-4a10-bf50-8bfefd7b8054
         image: assets/img/certs/amd/rocm-certified-associate.jpg
+      - name: AMD AI League, Certificate of Completion (Sep 1 to Dec 1, 2026)
+        date: 2026-12
+        url: https://lablab.build/u/@williamleong_/ai-hackathons/amd-lablab-ai-academy-challenge/certificate
+        image: assets/img/certs/amd/ai-league.jpg
+      - name: AMD Developer Hackathon ACT III, Certificate of Completion (Oct 12 to 18, 2026)
+        date: 2026-10
+        url: https://lablab.build/u/@williamleong_/ai-hackathons/amd-developer-hackathon-act-iii/certificate
+        image: assets/img/certs/amd/act-iii-hackathon.jpg
       - name: Introduction to AI on AMD AI PC
         date: 2026-11
         url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166315.pdf
