@@ -27,6 +27,7 @@ global:
       - name: ROCm Certified Associate (valid until Nov 2028)
         date: 2026-11
         url: https://www.credly.com/badges/4729622b-15f7-4a10-bf50-8bfefd7b8054
+        image: assets/img/certs/amd-rocm-certified-associate.jpg
       - name: Introduction to AI on AMD AI PC
         date: 2026-11
         url: https://academy.amd.com/certs/31042/F6E6AAC976B148E1ABEEE8C94B2F5C8A166315.pdf
