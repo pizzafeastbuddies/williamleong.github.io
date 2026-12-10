@@ -45,6 +45,8 @@ cv:
       - label: Status
         details: To be added.
 
+    Paper Reproduction: []
+
     Independent Study:
       - label: Building large language models from scratch
         details: Ongoing self-study using educational resources and hands-on implementation. This is independent learning, not formal research.
@@ -96,6 +98,8 @@ cv:
         highlights:
           - "Note: I made this contribution from my GitHub account memostudycode. GitHub has suspended that account, so the pull request is not publicly visible and I cannot confirm its current status."
 
+    Team: []
+
     Skills:
       - name: Programming
         icon: fa-solid fa-code
@@ -117,6 +121,8 @@ cv:
     Publications and Preprints:
       - label: Status
         details: To be added.
+
+    Article Publications: []
 
     Honors and Awards:
       - title: Certificate of Completion, AMD Developer Hackathon ACT III
