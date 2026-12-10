@@ -59,11 +59,14 @@ SECTION_ICONS = {
     "Education": "fa-solid fa-graduation-cap",
     "Research Interests": "fa-solid fa-lightbulb",
     "Research Experience": "fa-solid fa-flask",
+    "Paper Reproduction": "fa-solid fa-book-open",
     "Independent Study": "fa-solid fa-book-open",
     "Projects": "fa-solid fa-code-branch",
+    "Team": "fa-solid fa-people-group",
     "Skills": "fa-solid fa-screwdriver-wrench",
     "Relevant Coursework": "fa-solid fa-list-check",
     "Publications and Preprints": "fa-solid fa-file-lines",
+    "Article Publications": "fa-solid fa-newspaper",
     "Honors and Awards": "fa-solid fa-trophy",
     "Certificates": "fa-solid fa-award",
     "Leadership and Service": "fa-solid fa-people-group",
@@ -151,7 +154,7 @@ def build_html(cv):
     # Sections are written in the order they appear in _data/cv.yml.
     for title, items in s.items():
         body = render_section(title, items or [])
-        if body:
+        if body or not items:
             shown = DISPLAY_TITLES.get(title, title)
             out.append(section(SECTION_ICONS.get(title, "fa-solid fa-circle"), shown, body))
 
