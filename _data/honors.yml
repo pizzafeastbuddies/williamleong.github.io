@@ -71,6 +71,21 @@ global:
         date: 2026-12
         url: https://academy.claude.com/verify/b0de9cf077bebb7b2d862bb05ea10766
         image: assets/img/certs/anthropic/introduction-to-claude-cowork.jpg
+      - name: Claude Academy Certificate
+        date: 2026-12
+        url: https://academy.claude.com/verify/c78068ad2f8db7a30c08e96f70a50f64
+      - name: Claude Academy Certificate
+        date: 2026-12
+        url: https://academy.claude.com/verify/721e45f5016faa24ee8ccab51996766b
+      - name: Claude Academy Certificate
+        date: 2026-12
+        url: https://academy.claude.com/verify/40c6206966a6be3b546ed64307d280bb
+      - name: Claude Academy Certificate
+        date: 2026-12
+        url: https://academy.claude.com/verify/5b0a82b9e125f8a4eda03f38fcb40135
+      - name: Claude Academy Certificate
+        date: 2026-12
+        url: https://academy.claude.com/verify/5d4a9e5722d2e97e46e50d3365c28943
   - provider: AWS
     logo: fa-brands fa-aws
     courses: []
