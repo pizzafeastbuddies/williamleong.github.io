@@ -12,6 +12,7 @@ description: School academy and global academy — courses and certificates.
 <div class="honors-switch">
   <a href="#school-academy" class="honors-switch-btn">🏫 School Academy</a>
   <a href="#global-academy" class="honors-switch-btn">🌐 Global Academy</a>
+  <a href="#recommendations" class="honors-switch-btn">Letters of Recommendation</a>
 </div>
 
 <h2 id="school-academy" class="honors-title">🏫 School Academy</h2>
@@ -32,6 +33,7 @@ description: School academy and global academy — courses and certificates.
       </div>
     </div>
   {% endfor %}
+
 </div>
 
 <h2 id="global-academy" class="honors-title">🌐 Global Academy</h2>
@@ -66,9 +68,23 @@ description: School academy and global academy — courses and certificates.
             </div>
           </div>
         {% endfor %}
+
       </div>
     {% else %}
       <div class="honors-tbu honors-empty">To be updated</div>
     {% endif %}
   </div>
 {% endfor %}
+
+<section class="recommendations-section" aria-labelledby="recommendations">
+  <h2 id="recommendations" class="honors-title">Letters of Recommendation</h2>
+  <div class="recommendations-placeholder">
+    <article class="recommendations-card">
+      <h3>AccelGuard reference letter</h3>
+      <p>Endorsed, digitally signed reference letter.</p>
+      <a href="{{ '/assets/pdf/accelguard-reference-letter.pdf' | relative_url }}" target="_blank" rel="noopener">
+        Read the letter (PDF)
+      </a>
+    </article>
+  </div>
+</section>
