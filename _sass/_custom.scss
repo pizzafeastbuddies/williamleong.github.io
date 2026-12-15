@@ -170,6 +170,219 @@ article {
   }
 }
 
+/* ---------- Homepage preview interactions and ambience ---------- */
+.homepage-preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.homepage-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.homepage-ambient svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.homepage-ambient__night {
+  display: none;
+}
+
+.homepage-ambient__day {
+  opacity: 0.26;
+}
+
+.ambient-branch {
+  fill: none;
+  stroke: rgba(76, 140, 125, 0.65);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.ambient-leaf {
+  fill: rgba(76, 140, 125, 0.48);
+}
+
+html[data-theme="dark"] {
+  .homepage-ambient__night {
+    display: block;
+    opacity: 0.3;
+  }
+
+  .homepage-ambient__day {
+    display: none;
+  }
+
+  .ambient-star,
+  .ambient-moon {
+    fill: #b7dff0;
+  }
+
+  .ambient-star--one,
+  .ambient-star--four {
+    animation: ambient-twinkle 4.8s ease-in-out infinite;
+  }
+
+  .ambient-star--two,
+  .ambient-star--five {
+    animation: ambient-twinkle 6.2s ease-in-out 1s infinite;
+  }
+
+  .ambient-star--three {
+    animation: ambient-twinkle 5.4s ease-in-out 0.5s infinite;
+  }
+}
+
+@keyframes ambient-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.project-filter {
+  border: 1px solid var(--site-card-border);
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.project-filter:hover,
+.project-filter.is-active {
+  border-color: var(--global-theme-color);
+  background: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+}
+
+.project-filter:focus-visible,
+.project-card a:focus-visible,
+.homepage-post-search input:focus-visible {
+  outline: 3px solid var(--global-hover-color);
+  outline-offset: 3px;
+}
+
+.project-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.project-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--site-card-border);
+  border-radius: 14px;
+  background: var(--global-card-bg-color);
+  box-shadow: var(--site-card-shadow);
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: var(--global-text-color);
+    font-size: 0.94rem;
+  }
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+.project-card:hover {
+  box-shadow: var(--site-card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.project-card-category {
+  display: inline-block;
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.project-filter-status,
+.homepage-post-search-status {
+  min-height: 1.4em;
+  color: var(--global-text-color-light);
+  font-size: 0.88rem;
+}
+
+.homepage-post-search {
+  display: grid;
+  gap: 5px;
+  max-width: 26rem;
+  margin: 12px 0;
+
+  label {
+    color: var(--global-text-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--site-card-border);
+    border-radius: 10px;
+    background: var(--global-card-bg-color);
+    color: var(--global-text-color);
+    font: inherit;
+  }
+}
+
+.homepage-post-search-empty {
+  color: var(--global-text-color-light);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-star--one,
+  .ambient-star--two,
+  .ambient-star--three,
+  .ambient-star--four,
+  .ambient-star--five,
+  .project-filter,
+  .project-card,
+  .project-card:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
 /* ---------- Honors page ---------- */
 .honors-switch {
   display: flex;
@@ -245,6 +458,31 @@ article {
   border: 1px dashed var(--site-card-border);
   border-radius: 14px;
   margin: 10px 0 20px;
+}
+
+.recommendations-section {
+  margin-top: 36px;
+}
+
+.recommendations-placeholder {
+  padding: 18px 20px;
+  border: 1px dashed var(--site-card-border);
+  border-radius: 14px;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color-light);
+}
+
+.recommendations-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.recommendations-card p {
+  margin: 0 0 8px;
+}
+
+.recommendations-card a {
+  font-size: 0.95rem;
 }
 
 .honors-provider-name {
