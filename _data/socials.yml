@@ -22,3 +22,7 @@ devpost_profile:
   logo: /assets/img/logos/devpost.png # can be png, svg, jpg
   title: Devpost
   url: https://devpost.com/williamleongexclusive
+leetcode_profile:
+  logo: https://cdn.simpleicons.org/leetcode/FFA116 # can be png, svg, jpg
+  title: LeetCode
+  url: https://leetcode.com/u/williamleong_
